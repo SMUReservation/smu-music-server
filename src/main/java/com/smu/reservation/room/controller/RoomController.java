@@ -5,7 +5,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.smu.reservation.room.dto.RoomResponse;
 import com.smu.reservation.room.service.RoomService;
 
-import java.util.ArrayList;
+import java.util.List;
 
 @RestController
 public class RoomController {
@@ -16,8 +16,8 @@ public class RoomController {
     }
 
     @GetMapping("/api/rooms")
-    public ArrayList<RoomResponse> rooms() {
-        ArrayList<RoomResponse> rooms = roomService.getRooms();
+    public List<RoomResponse> rooms() {
+        List<RoomResponse> rooms = roomService.getRooms();
 
         return rooms;
     }
