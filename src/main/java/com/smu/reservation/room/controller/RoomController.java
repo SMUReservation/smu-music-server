@@ -9,7 +9,7 @@ import java.util.List;
 
 @RestController
 public class RoomController {
-    private RoomService roomService;
+    private final RoomService roomService;
 
     public RoomController(RoomService roomService) {
         this.roomService = roomService;
@@ -17,8 +17,6 @@ public class RoomController {
 
     @GetMapping("/api/rooms")
     public List<RoomResponse> rooms() {
-        List<RoomResponse> rooms = roomService.getRooms();
-
-        return rooms;
+        return roomService.getRooms();
     }
 }

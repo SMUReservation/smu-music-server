@@ -10,14 +10,14 @@ import java.util.List;
 
 @Service
 public class RoomService {
-    private RoomRepository roomRepository;
+    private final RoomRepository roomRepository;
 
     public RoomService(RoomRepository roomRepository) {
         this.roomRepository = roomRepository;
     }
 
     public List<RoomResponse> getRooms() {
-        List<Room> rooms = roomRepository.findAll();
+        List<Room> rooms = roomRepository.findAllByOrderByNumberAsc();
         List<RoomResponse> roomResponses = new ArrayList<>();
 
         for (Room room : rooms) {
@@ -28,7 +28,7 @@ public class RoomService {
                     room.getBuilding(),
                     room.getFloor(),
                     room.getStatus()));
-        };
+        }
 
         return roomResponses;
     }
