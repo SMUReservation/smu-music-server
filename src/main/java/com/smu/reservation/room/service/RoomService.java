@@ -1,5 +1,7 @@
 package com.smu.reservation.room.service;
 
+import com.smu.reservation.room.entity.Room;
+import com.smu.reservation.room.repository.RoomRepository;
 import org.springframework.stereotype.Service;
 import com.smu.reservation.room.dto.RoomResponse;
 
@@ -8,16 +10,26 @@ import java.util.List;
 
 @Service
 public class RoomService {
+    private RoomRepository roomRepository;
 
-    public RoomService() {}
+    public RoomService(RoomRepository roomRepository) {
+        this.roomRepository = roomRepository;
+    }
 
     public List<RoomResponse> getRooms() {
-        List<RoomResponse> rooms = new ArrayList<>();
-        rooms.add(new RoomResponse(1L, "UB301", "레슨실17", "문화예술관", "지하 3층", "AVAILABLE"));
-        rooms.add(new RoomResponse(2L, "UB403", "레슨실6", "문화예술관", "지하 4층", "AVAILABLE"));
-        rooms.add(new RoomResponse(3L, "UB409", "합창실", "문화예술관", "지하 4층", "CLOSED"));
-        rooms.add(new RoomResponse(4L, "M013", "", "월해관", "지하 1층", "AVAILABLE"));
-        rooms.add(new RoomResponse(5L, "M014", "", "월해관", "지하 1층", "AVAILABLE"));
-        return rooms;
+        List<Room> rooms = roomRepository.findAll();
+        List<RoomResponse> roomResponses = new ArrayList<>();
+
+        for (Room room : rooms) {
+            roomResponses.add(new RoomResponse(
+                    room.getId(),
+                    room.getNumber(),
+                    room.getName(),
+                    room.getBuilding(),
+                    room.getFloor(),
+                    room.getStatus()));
+        };
+
+        return roomResponses;
     }
 }
