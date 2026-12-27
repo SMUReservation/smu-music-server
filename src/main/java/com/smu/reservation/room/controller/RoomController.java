@@ -5,7 +5,6 @@ import org.springframework.web.bind.annotation.RestController;
 import com.smu.reservation.room.dto.RoomResponse;
 import com.smu.reservation.room.service.RoomService;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @RestController
