@@ -15,7 +15,7 @@ public class ReservationController {
         this.reservationService = reservationService;
     }
     @GetMapping("/api/reservations")
-    public List<ReservationResponse> reservation() {
+    public List<ReservationResponse> reservations() {
         return reservationService.getReservations();
     }
 }
