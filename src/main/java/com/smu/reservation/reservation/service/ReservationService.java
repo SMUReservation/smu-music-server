@@ -5,6 +5,7 @@ import com.smu.reservation.reservation.entity.Reservation;
 import com.smu.reservation.reservation.repository.ReservationRepository;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -24,7 +25,14 @@ public class ReservationService {
                     reservation.getId(), reservation.getRoomId(), reservation.getStartTime(), reservation.getEndTime())
             );
         }
-
         return reservationResponses;
+    }
+
+    public ReservationResponse createReservation(Long roomId, LocalDateTime startTime, LocalDateTime endTime) {
+        //todo: Login System 구현 후 studentId 필드 하드코딩 한 것 수정하기
+        Reservation reservation = new Reservation(roomId, startTime, endTime, LocalDateTime.now(), "202600000");
+        this.reservationRepository.save(reservation);
+
+        return new ReservationResponse(reservation.getId(), reservation.getRoomId(), startTime, endTime);
     }
 }
