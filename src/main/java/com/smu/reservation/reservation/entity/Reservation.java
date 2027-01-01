@@ -21,6 +21,16 @@ public class Reservation {
 
     private LocalDateTime createdAt;
 
+    protected Reservation() {}
+
+    public Reservation(Long roomId, LocalDateTime startTime, LocalDateTime endTime, LocalDateTime createdAt, String studentId) {
+        this.roomId = roomId;
+        this.startTime = startTime;
+        this.endTime = endTime;
+        this.createdAt = createdAt;
+        this.studentId = studentId;
+    }
+
     public Long getId() {
         return id;
     }

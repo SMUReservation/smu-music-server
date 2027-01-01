@@ -1,9 +1,10 @@
 package com.smu.reservation.reservation.controller;
 
+import com.smu.reservation.reservation.dto.ReservationCreateRequest;
 import com.smu.reservation.reservation.dto.ReservationResponse;
 import com.smu.reservation.reservation.service.ReservationService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -17,5 +18,13 @@ public class ReservationController {
     @GetMapping("/api/reservations")
     public List<ReservationResponse> reservations() {
         return reservationService.getReservations();
+    }
+
+    @ResponseStatus(HttpStatus.CREATED)
+    @PostMapping("/api/reservations")
+    public ReservationResponse createReservation(@RequestBody ReservationCreateRequest reservationCreateRequest) {
+        return this.reservationService.createReservation(
+                reservationCreateRequest.getRoomId(), reservationCreateRequest.getStartTime(), reservationCreateRequest.getEndTime()
+        );
     }
 }
