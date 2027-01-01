@@ -1,6 +1,8 @@
 package com.smu.reservation.reservation.service;
 
 import com.smu.reservation.reservation.dto.ReservationResponse;
+import com.smu.reservation.reservation.entity.Reservation;
+import com.smu.reservation.reservation.repository.ReservationRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -8,14 +10,21 @@ import java.util.List;
 
 @Service
 public class ReservationService {
+    private final ReservationRepository reservationRepository;
+
+    public ReservationService(ReservationRepository reservationRepository) {
+        this.reservationRepository = reservationRepository;
+    }
+
     public List<ReservationResponse> getReservations() {
-        List<ReservationResponse> reservations = new ArrayList<>();
-        reservations.add(
-                new ReservationResponse(1L, 1L, "2026/12/29/18:00:00", "2026/12/29/19:00:00")
-        );
-        reservations.add(
-                new ReservationResponse(2L, 1L, "2026/12/29/18:00:00", "2026/12/29/19:00:00")
-        );
-        return reservations;
+        List<Reservation> reservations = reservationRepository.findAll();
+        List<ReservationResponse> reservationResponses = new ArrayList<>();
+        for (Reservation reservation : reservations) {
+            reservationResponses.add(new ReservationResponse(
+                    reservation.getId(), reservation.getRoomId(), reservation.getStartTime(), reservation.getEndTime())
+            );
+        }
+
+        return reservationResponses;
     }
 }

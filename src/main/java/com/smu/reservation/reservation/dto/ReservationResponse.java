@@ -1,12 +1,14 @@
 package com.smu.reservation.reservation.dto;
 
+import java.time.LocalDateTime;
+
 public class ReservationResponse {
     private Long id;
     private Long roomId;
-    private String startTime;
-    private String endTime;
+    private LocalDateTime startTime;
+    private LocalDateTime endTime;
 
-    public ReservationResponse(Long id, Long roomId, String startTime, String endTime) {
+    public ReservationResponse(Long id, Long roomId, LocalDateTime startTime, LocalDateTime endTime) {
         this.id = id;
         this.roomId = roomId;
         this.startTime = startTime;
@@ -21,11 +23,11 @@ public class ReservationResponse {
         return roomId;
     }
 
-    public String getStartTime() {
+    public LocalDateTime getStartTime() {
         return startTime;
     }
 
-    public String getEndTime() {
+    public LocalDateTime getEndTime() {
         return endTime;
     }
 }
