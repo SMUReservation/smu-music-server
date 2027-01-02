@@ -1,9 +1,7 @@
 package com.smu.reservation.reservation.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import com.smu.reservation.reservation.ReservationStatus;
+import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
 
@@ -21,6 +19,9 @@ public class Reservation {
 
     private LocalDateTime createdAt;
 
+    @Enumerated(EnumType.STRING)
+    private ReservationStatus status;
+
     protected Reservation() {}
 
     public Reservation(Long roomId, LocalDateTime startTime, LocalDateTime endTime, LocalDateTime createdAt, String studentId) {
@@ -29,6 +30,11 @@ public class Reservation {
         this.endTime = endTime;
         this.createdAt = createdAt;
         this.studentId = studentId;
+        this.status = ReservationStatus.RESERVED;
+    }
+
+    public void cancel() {
+        this.status = ReservationStatus.CANCELLED;
     }
 
     public Long getId() {
@@ -53,5 +59,9 @@ public class Reservation {
 
     public LocalDateTime getCreatedAt() {
         return createdAt;
+    }
+
+    public ReservationStatus getStatus() {
+        return status;
     }
 }
