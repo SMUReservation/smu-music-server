@@ -3,8 +3,11 @@ package com.smu.reservation.reservation.service;
 import com.smu.reservation.reservation.dto.ReservationResponse;
 import com.smu.reservation.reservation.entity.Reservation;
 import com.smu.reservation.reservation.repository.ReservationRepository;
+import com.smu.reservation.room.repository.RoomRepository;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
@@ -14,9 +17,11 @@ import java.util.List;
 @Service
 public class ReservationService {
     private final ReservationRepository reservationRepository;
+    private final RoomRepository roomRepository;
 
-    public ReservationService(ReservationRepository reservationRepository) {
+    public ReservationService(ReservationRepository reservationRepository, RoomRepository roomRepository) {
         this.reservationRepository = reservationRepository;
+        this.roomRepository = roomRepository;
     }
 
     public List<ReservationResponse> getReservations() {
@@ -30,7 +35,12 @@ public class ReservationService {
         return reservationResponses;
     }
 
+    @Transactional
     public ReservationResponse createReservation(Long roomId, LocalDateTime startTime, LocalDateTime endTime) {
+        if (roomRepository.findWithLockById(roomId).isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
+
         if (this.reservationRepository.existsByRoomIdAndEndTimeGreaterThanAndStartTimeLessThan(roomId, startTime, endTime)) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "중복 예약");
         }
