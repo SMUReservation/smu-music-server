@@ -27,4 +27,10 @@ public class ReservationController {
                 reservationCreateRequest.getRoomId(), reservationCreateRequest.getStartTime(), reservationCreateRequest.getEndTime()
         );
     }
+
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @DeleteMapping("/api/reservations/{id}")
+    public void deleteReservation(@PathVariable Long id) {
+        this.reservationService.cancelReservation(id);
+    }
 }
